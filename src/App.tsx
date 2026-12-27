@@ -37,6 +37,71 @@ function HomeSkeleton() {
           <SkeletonBlock className="mt-8 h-12 w-28" />
         </div>
       </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10">
+        <div className="mb-10 flex items-center justify-between">
+          <SkeletonBlock className="h-8 w-64" />
+          <SkeletonBlock className="h-5 w-20" />
+        </div>
+        <div className="flex flex-wrap justify-center gap-6 lg:justify-start">
+          {Array.from({ length: 3 }, (_, index) => (
+            <div key={index} className="w-80 space-y-4">
+              <SkeletonBlock className="h-60 w-full" />
+              <SkeletonBlock className="h-7 w-3/5" />
+              <SkeletonBlock className="h-4 w-full" />
+              <SkeletonBlock className="h-4 w-4/5" />
+              <SkeletonBlock className="h-10 w-28" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="flex min-h-96 flex-col bg-teal-900 md:flex-row">
+        <SkeletonBlock className="skeleton-on-teal h-72 w-full rounded-none md:h-96 md:w-1/2" />
+        <div className="flex flex-1 flex-col justify-center gap-8 px-8 py-12 md:px-14">
+          <SkeletonBlock className="skeleton-on-teal-light h-10 w-4/5" />
+          <SkeletonBlock className="skeleton-on-teal-light h-14 w-52" />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10">
+        <div className="mb-10 flex items-center justify-between">
+          <SkeletonBlock className="h-8 w-48" />
+          <SkeletonBlock className="h-5 w-20" />
+        </div>
+        <div className="flex flex-wrap justify-center gap-6 lg:justify-start">
+          {Array.from({ length: 3 }, (_, index) => (
+            <div key={index} className="w-80 space-y-4">
+              <SkeletonBlock className="h-60 w-full" />
+              <SkeletonBlock className="h-7 w-3/5" />
+              <SkeletonBlock className="h-4 w-full" />
+              <SkeletonBlock className="h-4 w-4/5" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="flex min-h-80 flex-col items-center justify-center gap-8 bg-teal-900 px-5 py-12">
+        <SkeletonBlock className="skeleton-on-teal-light h-10 w-64" />
+        <SkeletonBlock className="skeleton-on-teal-light h-16 w-full max-w-xl" />
+      </section>
+
+      <footer className="grid min-h-96 gap-10 bg-teal-50 px-8 py-12 md:grid-cols-3 md:px-14">
+        <div className="space-y-5">
+          <SkeletonBlock className="h-24 w-24" />
+          <SkeletonBlock className="h-4 w-full" />
+          <SkeletonBlock className="h-4 w-5/6" />
+          <SkeletonBlock className="h-4 w-2/3" />
+        </div>
+        {Array.from({ length: 2 }, (_, column) => (
+          <div key={column} className="space-y-5 md:pt-4">
+            {Array.from({ length: 5 }, (_, row) => (
+              <SkeletonBlock key={row} className="h-5 w-40" />
+            ))}
+          </div>
+        ))}
+        <SkeletonBlock className="h-5 w-72 md:col-span-3" />
+      </footer>
     </main>
   )
 }

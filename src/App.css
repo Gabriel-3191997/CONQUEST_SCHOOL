@@ -5,6 +5,14 @@
   background: #dcefeb;
 }
 
+.skeleton-block.skeleton-on-teal {
+  background: #115e59;
+}
+
+.skeleton-block.skeleton-on-teal-light {
+  background: #0f766e;
+}
+
 .skeleton-block::after {
   position: absolute;
   inset: 0;
