@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "vercel deploy",
+    "deploy:preview": "vercel deploy --target=preview",
+    "deploy:production": "vercel deploy --prod"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
