@@ -1,7 +1,33 @@
+import { useEffect, useState } from "react"
 // import Paragraph from "./paragraph"
 import img from "../assets/images/images (30).jpeg"
 
 function Section(){
+    const [studentCount, setStudentCount] = useState(0)
+
+    useEffect(() => {
+        let animationFrame = 0
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setStudentCount(2000)
+            return
+        }
+
+        let startTime = performance.now()
+        const animate = (now: number) => {
+            const elapsed = now - startTime
+            if (elapsed >= 2000) {
+                startTime = now
+            }
+            const progress = Math.min((now - startTime) / 2000, 1)
+            setStudentCount(2000 - Math.round(progress * 2000))
+            animationFrame = window.requestAnimationFrame(animate)
+        }
+
+        animationFrame = window.requestAnimationFrame(animate)
+        return () => {
+            window.cancelAnimationFrame(animationFrame)
+        }
+    }, [])
 
     return (
 
@@ -29,7 +55,7 @@ function Section(){
                 {/* estimate */}
 
                 <div className="flex flex-col md:justify-start md:items-start md:my-8 justify-center items-center mx-5 my-10 bg-teal-50">
-                    <h1 className="font-sans font-semibold md:text-3xl text-5xl text-left">2000+</h1>
+                    <h1 className="font-sans font-semibold md:text-3xl text-5xl text-left">{studentCount}+</h1>
                     <div className="flex flex-col md:justify-start my-2 md:items-start">
                         <div className="bg-teal-700 h-1 w-10"></div>
                         <p className="font-sans md:text-md lg:text-md text-2xl text-gray-900 text-center py-2 lowercase">STUDENTS</p>
