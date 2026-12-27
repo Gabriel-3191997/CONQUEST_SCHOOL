@@ -13,6 +13,18 @@
   background: #0f766e;
 }
 
+.typing-caret {
+  border-right: 0.08em solid currentColor;
+  padding-right: 0.08em;
+  animation: typing-caret-blink 800ms steps(1, end) infinite;
+}
+
+@keyframes typing-caret-blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
 .skeleton-block::after {
   position: absolute;
   inset: 0;
@@ -29,6 +41,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .typing-caret {
+    animation: none;
+  }
+
   .skeleton-block::after {
     animation: none;
     transform: none;
