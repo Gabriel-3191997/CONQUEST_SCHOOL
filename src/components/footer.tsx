@@ -36,7 +36,7 @@ function Footer() {
                 </div>
                 <div className="bg-teal-50 flex flex-wrap  md:justify-end md:items-end justify-start items-start   md:gap-20 gap-5">
                 <div className="w-80 h-auto bg-teal-50">
-                    <ul className="font-sans md:mx-0 mx-5 text-teal-950 md:mt-10 mt-8 md:text-lg text-md capitalize">
+                    <ul className="font-sans md:mx-0 mx-5 text-teal-950 md:mt-10 mt-0 md:text-lg text-md capitalize">
                         <li className="py-2">
                             <a href="#banner">home</a>
                             </li>
