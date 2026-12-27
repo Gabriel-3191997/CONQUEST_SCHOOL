@@ -23,7 +23,7 @@ function NavBar() {
       <NavbarToggle />
       <NavbarCollapse >
         {links.map(({ label, to }) => (
-          <NavbarLink key={to} href={to} className="md:text-lg lg:text-lg text-md font-medium text-teal-800 md:mr-8 border-none hover:!text-teal-950 md:hover:!text-teal-950">
+          <NavbarLink key={to} href={to} className="md:text-lg lg:text-lg text-md font-medium !text-teal-900 dark:!text-teal-900 md:mr-8 border-none hover:!text-teal-950 md:hover:!text-teal-950">
             {label}
           </NavbarLink>
         ))}
