@@ -13,7 +13,7 @@ function NavBar() {
   return (
     <>
     {/* <TopNav/> */}
-    <Navbar fluid rounded className="fixed inset-x-0 top-0 z-50 m-0 w-full py-5 rounded-none bg-white !bg-white dark:!bg-white shadow-none">
+    <Navbar fluid rounded className="fixed inset-x-0 top-0 z-50 m-0 w-full py-5 rounded-none bg-white! dark:bg-white! shadow-none">
       <NavbarBrand href="#banner" aria-label="Conquest School home">
         {/* <img src="/favicon.svg" className="mr-3 h-6 sm:h-9" alt="" /> */}
         <span className="self-center whitespace-nowrap uppercase md:text-3xl text-3xl md:mx-10 lg:mx-10 mx-8 lg:text-3xl font-extrabold text-teal-950">
