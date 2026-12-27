@@ -2,6 +2,33 @@ import { useEffect, useState } from "react"
 import HomePage from "./pages/home"
 import "./App.css"
 
+const sectionMetadata: Record<string, { title: string; description: string }> = {
+  banner: {
+    title: "Home",
+    description: "Discover Conquest School, a supportive learning community focused on student growth, curiosity, and opportunity.",
+  },
+  about: {
+    title: "About",
+    description: "Learn about Conquest School’s caring community and its commitment to helping every student build knowledge and confidence.",
+  },
+  academics: {
+    title: "Academics",
+    description: "Explore Conquest School learning programs for kindergarten, elementary, junior, and senior students.",
+  },
+  "campus-life": {
+    title: "Campus Life",
+    description: "See how Conquest School students learn, connect, and grow through campus life and daily activities.",
+  },
+  admission: {
+    title: "Admission",
+    description: "Find out how to apply for admission to Conquest School and take the next step in your child’s education.",
+  },
+  contact: {
+    title: "Contact",
+    description: "Contact Conquest School for information about enrollment, school programs, and family support.",
+  },
+}
+
 function SkeletonBlock({ className = "" }: { className?: string }) {
   return <div aria-hidden="true" className={`skeleton-block ${className}`} />
 }
@@ -119,6 +146,26 @@ function getSkeletonDuration() {
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const updateSectionMetadata = () => {
+      const section = window.location.hash.slice(1)
+      const metadata = sectionMetadata[section] ?? sectionMetadata.banner
+      document.title = `Conquest School | ${metadata.title}`
+
+      const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+      description?.setAttribute("content", metadata.description)
+
+      document.querySelector<HTMLMetaElement>('meta[property="og:description"]')
+        ?.setAttribute("content", metadata.description)
+      document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')
+        ?.setAttribute("content", metadata.description)
+    }
+
+    updateSectionMetadata()
+    window.addEventListener("hashchange", updateSectionMetadata)
+    return () => window.removeEventListener("hashchange", updateSectionMetadata)
+  }, [])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIsLoading(false), getSkeletonDuration())
