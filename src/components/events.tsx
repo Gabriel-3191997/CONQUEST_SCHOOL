@@ -10,7 +10,7 @@ function Events() {
             <div id="academics" className="scroll-mt-20 md:h-fit md:mb-20 mb-20 lg:h-fit h-fit bg-white">
                 <div className="flex flex-wrap md:justify-between bg-white">
                      <h1 className="md:text-left lg:text-left text-left font-sans capitalize md:mx-20 lg:mx-20 mx-8 md:my-14 text-teal-950 lg:my-14 my-10 font-bold md:text-3xl lg:text-3xl text-3xl">
-                    school new &amp; updates
+                    school news &amp; updates
                     </h1>
                     <a href="#" className="text-teal-900 lowercase text-lg hover:underline md:mx-24 lg:mx-24 mx-10 md:my-8 lg:my-8 my-5">
                         see more
