@@ -1,5 +1,4 @@
 import img from "../assets/images/images (19).jpeg"
-import { Link } from "react-router-dom"
 
 function Admin() {
     
@@ -16,7 +15,7 @@ function Admin() {
                             apply for admission
                         </h1>
                         <div className="md:my-20 my-20 flex flex-wrap justify-center items-center md:justify-start md:items-start mx-8">
-                            <Link to="/admission" className="text-xl text-white text-center py-5 px-20 capitalize hover:bg-teal-800 border border-white rounded">apply now</Link>
+                            <a href="/admission" className="text-xl text-white text-center py-5 px-20 capitalize hover:bg-teal-800 border border-white rounded">apply now</a>
                         </div>
                         
                         {/* <p className="font-sans text-lg text-gray-900">

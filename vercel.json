@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/admission", "destination": "/" }
+    { "source": "/admission", "destination": "/index.html" }
   ],
   "git": {
     "deploymentEnabled": true
