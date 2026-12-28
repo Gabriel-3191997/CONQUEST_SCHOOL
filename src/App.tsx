@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
+import { Navigate, Route, Routes, useLocation } from "react-router-dom"
 import HomePage from "./pages/home"
+import AdmissionForm from "./components/admission/form"
 import { checkServerHealth } from "./lib/api"
 import "./App.css"
 
@@ -147,6 +149,7 @@ function getSkeletonDuration() {
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
+  const location = useLocation()
 
   useEffect(() => {
     const controller = new AbortController()
@@ -168,7 +171,9 @@ function App() {
 
   useEffect(() => {
     const updateSectionMetadata = () => {
-      const section = window.location.hash.slice(1)
+      const section = location.pathname === "/admission"
+        ? "admission"
+        : window.location.hash.slice(1)
       const metadata = sectionMetadata[section] ?? sectionMetadata.banner
       document.title = `Conquest School | ${metadata.title}`
 
@@ -184,14 +189,29 @@ function App() {
     updateSectionMetadata()
     window.addEventListener("hashchange", updateSectionMetadata)
     return () => window.removeEventListener("hashchange", updateSectionMetadata)
-  }, [])
+  }, [location.pathname])
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIsLoading(false), getSkeletonDuration())
     return () => window.clearTimeout(timer)
   }, [])
 
-  return isLoading ? <HomeSkeleton /> : <HomePage />
+  if (isLoading) return <HomeSkeleton />
+
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route
+        path="/admission"
+        element={(
+          <main className="min-h-screen bg-white px-5 py-8 md:px-10">
+            <AdmissionForm />
+          </main>
+        )}
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
 }
 
 export default App
