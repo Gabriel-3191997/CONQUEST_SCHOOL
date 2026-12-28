@@ -39,8 +39,8 @@ function Banner() {
                     </h1>
                         
                 </div>
-                <div className="w-xl md:h-auto lg:h-auto h-80 rounded-md bg-teal-800 md:mx-auto mx-3">
-                    <img src={img} alt="" className="w-full h-full rounded-md object-cover cursor-pointer" />
+                <div className="w-xl md:h-96 lg:h-96 h-80 rounded-md bg-teal-800 md:mx-auto mx-3">
+                    <img src={img} alt="" className="w-full md:h-96 h-80 rounded-md object-cover cursor-pointer" />
                 </div>
         </div>
         </>

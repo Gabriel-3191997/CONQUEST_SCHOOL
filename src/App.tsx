@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import HomePage from "./pages/home"
+import { checkServerHealth } from "./lib/api"
 import "./App.css"
 
 const sectionMetadata: Record<string, { title: string; description: string }> = {
@@ -146,6 +147,24 @@ function getSkeletonDuration() {
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    checkServerHealth(controller.signal)
+      .then(({ status }) => {
+        document.documentElement.dataset.serverConnection = status
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return
+        document.documentElement.dataset.serverConnection = "unavailable"
+        if (import.meta.env.DEV) {
+          console.warn("Could not connect to the Go server. Start it with `cd server && go run .`.", error)
+        }
+      })
+
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     const updateSectionMetadata = () => {
