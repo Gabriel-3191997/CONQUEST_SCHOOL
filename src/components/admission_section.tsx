@@ -1,6 +1,9 @@
+import { useState } from "react"
 import img from "../assets/images/images (19).jpeg"
+import AdmissionForm from "./admission/form"
 
 function Admin() {
+    const [isFormOpen, setIsFormOpen] = useState(false)
     
     return (
         
@@ -15,7 +18,7 @@ function Admin() {
                             apply for admission
                         </h1>
                         <div className="md:my-20 my-20 flex flex-wrap justify-center items-center md:justify-start md:items-start mx-8">
-                            <a href="#admission-form" className="text-xl text-white text-center py-5 px-20 capitalize hover:bg-teal-800 border border-white rounded">apply now</a>
+                            <button type="button" onClick={() => setIsFormOpen(true)} className="text-xl text-white text-center py-5 px-20 capitalize hover:bg-teal-800 border border-white rounded">apply now</button>
                         </div>
                         
                         {/* <p className="font-sans text-lg text-gray-900">
@@ -24,6 +27,7 @@ function Admin() {
                     </div>
                 </div>
         </div>
+        {isFormOpen && <AdmissionForm onClose={() => setIsFormOpen(false)} />}
         </>
     )
 }

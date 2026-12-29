@@ -38,7 +38,7 @@ The Vercel command needs a linked Vercel project. The standard `npm run dev` com
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Starts the Vite development server. |
+| `npm run dev` | Starts the Go API server and Vite development server together. |
 | `npm run dev:vercel` | Starts Vercel's local development server for a linked project. |
 | `npm run build` | Type-checks the project and creates production files in `dist/`. |
 | `npm run preview` | Serves the completed `dist/` build locally so you can inspect it. Run the build first. |

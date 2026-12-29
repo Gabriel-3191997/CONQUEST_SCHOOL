@@ -1,17 +1,10 @@
-// import NavBar from "../nav";
+import { useState } from "react"
 import AdmissionForm from "./form"
-// import Footer from "../footer"
 
 function Admission() {
+    const [isFormOpen, setIsFormOpen] = useState(true)
 
-    return (
-        
-        <>
-            {/* <NavBar/> */}
-            <AdmissionForm />
-            {/* <Footer/> */}
-        </>
-    )
+    return isFormOpen ? <AdmissionForm onClose={() => setIsFormOpen(false)} /> : null
 }
 
 export default Admission;
