@@ -8,6 +8,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const dependenciesPath = path.join(projectRoot, "node_modules")
 const hiddenDependenciesPath = path.join(projectRoot, "_node_modules_go_tidy")
 const goCachePath = process.env.GOCACHE || path.join(os.tmpdir(), "conquest-school-go-cache")
+const goModuleCachePath = process.env.GOMODCACHE || path.join(os.tmpdir(), "conquest-school-go-mod-cache")
 
 if (existsSync(hiddenDependenciesPath)) {
   console.error(`Remove or rename ${hiddenDependenciesPath} before running Go tidy.`)
@@ -23,9 +24,10 @@ try {
   }
 
   mkdirSync(goCachePath, { recursive: true })
+  mkdirSync(goModuleCachePath, { recursive: true })
   const result = spawnSync("go", ["mod", "tidy"], {
     cwd: projectRoot,
-    env: { ...process.env, GOCACHE: goCachePath },
+    env: { ...process.env, GOCACHE: goCachePath, GOMODCACHE: goModuleCachePath },
     stdio: "inherit",
   })
 

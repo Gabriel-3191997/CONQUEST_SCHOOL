@@ -45,8 +45,9 @@ The Vercel command needs a linked Vercel project. The standard `npm run dev` com
 | `npm run lint` | Checks source files with ESLint. |
 | `npm run deploy:preview` | Sends a preview deployment with the Vercel CLI. |
 | `npm run deploy:production` | Sends a production deployment with the Vercel CLI. |
+| `npm run deploy` | Sends a production deployment with the Vercel CLI. |
 
-The shorter `npm run deploy` command also deploys with the Vercel CLI. Vercel must be installed, authenticated, and linked to the correct project before using any deploy command.
+Vercel must be installed, authenticated, and linked to the correct project before using any deploy command. Use `npm run deploy:preview` to create a preview without updating the production site URL.
 
 ## How the app is put together
 
@@ -124,9 +125,9 @@ Social preview services often do not run the page's JavaScript, and URL fragment
 
 ## Deploying with Vercel
 
-`vercel.json` tells Vercel to use the Vite framework, run `npm run build`, and publish the generated `dist/` directory. Git-based deployments are enabled in that configuration.
+`vercel.json` tells Vercel to use the Vite framework, run `npm run build`, and publish the generated `dist/` directory. Automatic Git deployments are enabled for `main` and disabled for other branches.
 
-For automatic deployments, the Vercel project must also be connected in Vercel to the GitHub repository, with the intended production branch selected in the project settings. A configuration file cannot create that account-level connection on its own. Once connected, pushes to the production branch can deploy the live site, while other branches can receive preview deployments according to the Vercel project settings.
+For pushes to `main` to update the live site, connect the Vercel project to this GitHub repository and set the project's Production Branch to `main` under **Settings → Environments → Production → Branch Tracking**. Those account-level settings cannot be changed from this repository. After that connection is in place, each push to `main` triggers a production deployment.
 
 ## Current project notes
 

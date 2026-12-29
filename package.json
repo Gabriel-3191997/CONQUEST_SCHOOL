@@ -11,9 +11,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "vercel deploy",
-    "deploy:preview": "vercel deploy --target=preview",
-    "deploy:production": "vercel deploy --prod"
+    "deploy": "node scripts/vercel-deploy.mjs --prod",
+    "deploy:preview": "node scripts/vercel-deploy.mjs --target=preview",
+    "deploy:production": "node scripts/vercel-deploy.mjs --prod"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
