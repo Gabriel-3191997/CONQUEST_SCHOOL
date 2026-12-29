@@ -32,7 +32,7 @@ function AdmissionForm({ onClose }: AdmissionFormProps) {
                     type="button"
                     onClick={onClose}
                     aria-label="Close admission form"
-                    className="absolute right-5 cursor-pointer top-3 text-3xl leading-none text-white hover:text-teal-200"
+                    className="absolute right-5 cursor-pointer top-3 text-3xl leading-none text-red-600 hover:text-red-600"
                 >
                     &times;
                 </button>

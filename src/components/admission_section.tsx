@@ -18,7 +18,7 @@ function Admin() {
                             apply for admission
                         </h1>
                         <div className="md:my-20 my-20 cursor-pointer flex flex-wrap justify-center items-center md:justify-start md:items-start mx-8">
-                            <button type="button" onClick={() => setIsFormOpen(true)} className="text-xl text-white text-center py-5 px-20 capitalize hover:bg-teal-800 border border-white rounded">apply now</button>
+                            <button type="button" onClick={() => setIsFormOpen(true)} className="text-xl text-white text-center py-5 px-20 capitalize hover:bg-teal-800 border cursor-pointer border-white rounded">apply now</button>
                         </div>
                         
                         {/* <p className="font-sans text-lg text-gray-900">
